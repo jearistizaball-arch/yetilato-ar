@@ -36,6 +36,9 @@ li{margin-bottom:6px}
 .note{font-size:14px;color:var(--muted);margin:0}
 .loading{position:absolute;inset:auto 0 50% 0;text-align:center;z-index:0;color:var(--muted)}
 @media(max-width:600px){.stage{min-height:62svh}}
+.arstate{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--edge);font-size:15px}
+.aralt{margin:8px 0 0;font-size:15px}
+.aralt a{color:var(--teal);font-weight:700}
 </style></head><body>
 
 <div class="band">
@@ -44,9 +47,11 @@ li{margin-bottom:6px}
   <div class="grid">
     <div class="stage">
       <p class="loading" id="loading">Cargando el yeti…</p>
-      <model-viewer id="mv" src="Yeti_Menta_Saludar.glb" ios-src="Yeti_Menta_Saludar.usdz" alt="Yeti de menta en 3D" ar ar-modes="scene-viewer webxr quick-look" ar-placement="floor" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" camera-orbit="0deg 78deg auto" autoplay animation-name="Saludar">
+      <model-viewer id="mv" src="Yeti_Menta_Saludar.glb" ios-src="Yeti_Menta_Saludar.usdz" alt="Yeti de menta en 3D" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto" camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" camera-orbit="0deg 78deg auto" autoplay animation-name="Saludar">
         <button slot="ar-button" class="arbtn">Ver en mi mesa</button>
       </model-viewer>
+      <p class="arstate" id="arstate" role="status" hidden></p>
+      <p class="aralt" id="aralt" hidden><a id="aralt-a" href="#">¿No se abre? Probar el otro visor AR</a></p>
     </div>
     <div class="panel">
       <h2>Qué hace</h2>
@@ -59,7 +64,7 @@ li{margin-bottom:6px}
       <h2>Cómo verlo en AR</h2>
       <ol>
         <li><b>iPhone:</b> abre esta página en Safari, elige la animación y pulsa <b>Ver en mi mesa</b>.</li>
-        <li><b>Android:</b> abre esta página en Chrome y pulsa <b>Ver en mi mesa</b>. Mueve el móvil despacio hasta que detecte la mesa.</li>
+        <li><b>Android:</b> abre esta página en Chrome y pulsa <b>Ver en mi mesa</b>. Chrome te pedirá permiso para usar la cámara: acéptalo. Mueve el móvil despacio hasta que detecte la mesa.</li>
         <li>Toca la superficie para colocarlo; pellizca para cambiar el tamaño y arrastra para girarlo.</li>
       </ol>
       <p class="note">En el ordenador solo se ve en 3D: gira con el ratón o el dedo.</p>
@@ -73,12 +78,44 @@ li{margin-bottom:6px}
   const mv=document.getElementById('mv');
   const acts=document.getElementById('acts');
   mv.addEventListener('load',()=>{const l=document.getElementById('loading');if(l)l.hidden=true;try{mv.play()}catch(e){}});
+  const state=document.getElementById('arstate');
+  const alt=document.getElementById('aralt');
+  const altA=document.getElementById('aralt-a');
+  const ua=navigator.userAgent||'';
+  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const isAndroid=/Android/i.test(ua);
+  const inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(ua);
+  const say=t=>{if(!t){state.hidden=true;return}state.textContent=t;state.hidden=false};
+  // Enlace directo al visor del sistema, por si el botón principal no arranca
+  const setAlt=a=>{
+    const base=new URL('.',location.href).href;
+    if(isAndroid){
+      const file=encodeURIComponent(base+'Yeti_Menta_'+a+'.glb');
+      altA.href='intent://arvr.google.com/scene-viewer/1.0?file='+file+'&mode=ar_preferred&title=Yeti%20Menta&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(location.href)+';end;';
+      altA.removeAttribute('rel');alt.hidden=false;
+    }else if(isIOS){
+      altA.href=base+'Yeti_Menta_'+a+'.usdz';altA.setAttribute('rel','ar');
+      if(!altA.querySelector('img')){const i=new Image();i.alt='';i.width=1;i.height=1;i.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';altA.prepend(i)}
+      alt.hidden=false;
+    }
+  };
+  setAlt('Saludar');
+  if(inApp)say('Estás dentro del navegador de otra app. Abre esta página en '+(isIOS?'Safari':'Chrome')+' (menú ⋮ o compartir → Abrir en el navegador) para que funcione la realidad aumentada.');
+  mv.addEventListener('load',()=>{
+    if(inApp)return;
+    if((isAndroid||isIOS)&&!mv.canActivateAR)say(isIOS?'Este navegador no puede abrir la AR. Ábrela en Safari.':'Este móvil o navegador no puede abrir la AR. Ábrela en Chrome y comprueba que tienes instalado «Servicios de Google Play para RA».');
+  });
+  mv.addEventListener('ar-status',e=>{
+    const st=e.detail.status;
+    if(st==='failed')say(isAndroid?'No se pudo abrir la cámara AR. Revisa que Chrome tenga permiso de cámara y que «Servicios de Google Play para RA» esté instalado y actualizado, o usa el enlace de abajo.':'No se pudo abrir la vista AR. Prueba el enlace de abajo.');
+    else if(st==='session-started')say('');
+  });
   acts.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     const a=b.dataset.a;
     acts.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',x===b?'true':'false');const d=x.querySelector('.dot');if(d)d.remove();});
     const dot=document.createElement('span');dot.className='dot';b.prepend(dot);
-    mv.src='Yeti_Menta_'+a+'.glb'; mv.animationName=a; mv.setAttribute('ios-src','Yeti_Menta_'+a+'.usdz');
+    mv.src='Yeti_Menta_'+a+'.glb'; mv.animationName=a; mv.setAttribute('ios-src','Yeti_Menta_'+a+'.usdz'); setAlt(a);
     try{mv.play()}catch(err){}
   });
 }
