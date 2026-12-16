@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>YetiLato · Raise Your Cone · AR storyboard</title>
+<style>
+:root{--mint:#dff3f1;--ink:#123c3e;--teal:#2f8f8c;--blush:#f4a9b4;--choc:#7a4a2e;--lemon:#f2cf3c;--cream:#fffaf2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b1f20;color:#fff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#ar{position:fixed;inset:0;overflow:hidden}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+/* inicio */
+#inicio{position:fixed;inset:0;z-index:10;background:radial-gradient(120% 80% at 50% 0%,#fff 0%,var(--mint) 55%,#bfe6e2 100%);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;overflow:auto;
+  padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.marca{margin:0;font-weight:900;font-size:clamp(46px,14vw,76px);line-height:.95;letter-spacing:-.03em}
+.marca .yeti{color:var(--teal)}.marca .lato{color:#e0697f}
+.lema{margin:0;font-weight:700;font-size:clamp(17px,4.6vw,21px);letter-spacing:.06em;text-transform:uppercase;color:#3d6466}
+#caras{display:flex;justify-content:center;gap:6px;margin:4px 0}
+#caras img{width:clamp(46px,14vw,64px);aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(18,60,62,.18)}
+.instruccion{margin:0;font-size:clamp(19px,5.2vw,23px);font-weight:700;max-width:22ch}
+#empezar{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:16px 40px;font-weight:800;font-size:20px;min-height:58px;min-width:220px;box-shadow:0 4px 0 #1d5e5c;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+#empezar:active{transform:translateY(2px);box-shadow:0 2px 0 #1d5e5c}
+#empezar[disabled]{opacity:.75;cursor:default}
+.carga{width:min(260px,70vw);height:8px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px #b9dfdb}
+.carga i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.giro{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.sub{margin:0;color:#3d6466;font-size:15px;max-width:32ch}
+.enlace{background:none;border:0;color:var(--teal);font-weight:700;text-decoration:underline;padding:8px;min-height:44px}
+#aviso{margin:0;background:#fff;border:1px solid #b9dfdb;border-radius:12px;padding:10px 14px;font-size:15px;max-width:36ch}
+/* sobre la camara */
+#mira{position:fixed;left:50%;top:46%;width:min(72vw,420px);aspect-ratio:4/3;transform:translate(-50%,-50%);z-index:4;pointer-events:none;
+  --c:rgba(255,255,255,.92);background:
+  linear-gradient(var(--c),var(--c)) 0 0/34px 5px,linear-gradient(var(--c),var(--c)) 0 0/5px 34px,
+  linear-gradient(var(--c),var(--c)) 100% 0/34px 5px,linear-gradient(var(--c),var(--c)) 100% 0/5px 34px,
+  linear-gradient(var(--c),var(--c)) 0 100%/34px 5px,linear-gradient(var(--c),var(--c)) 0 100%/5px 34px,
+  linear-gradient(var(--c),var(--c)) 100% 100%/34px 5px,linear-gradient(var(--c),var(--c)) 100% 100%/5px 34px;
+  background-repeat:no-repeat;border-radius:6px;animation:latido 1.8s ease-in-out infinite}
+@keyframes latido{50%{transform:translate(-50%,-50%) scale(1.04);opacity:.7}}
+#arriba{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+#arriba .logo{font-weight:900;font-size:20px;letter-spacing:-.02em;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.redondo{pointer-events:auto;background:rgba(255,255,255,.95);color:var(--ink);border:0;border-radius:999px;min-height:44px;padding:0 16px;font-weight:800;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#capa{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;
+  padding:0 max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#estado{background:rgba(18,60,62,.85);color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;max-width:100%;text-align:center;font-size:17px}
+#estado.visto{background:var(--teal)}
+.botones{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#postura,#pausa{pointer-events:auto}
+/* aviso de reconocido */
+#encontrado{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 58px);z-index:7;transform:translate(-50%,-30px);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s;
+  display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--ink);border-radius:18px;padding:8px 16px 8px 8px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:calc(100vw - 24px);pointer-events:none}
+#encontrado.si{transform:translate(-50%,0);opacity:1}
+#encontrado img{width:54px;height:54px;object-fit:cover;border-radius:12px;flex:none;background:#fff}
+#encontrado small{display:block;color:#3d6466;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+#encontrado b{display:block;font-size:19px;line-height:1.15}
+#encontrado span.lema2{display:block;font-size:13px;color:#3d6466}
+/* galeria */
+#galeria{position:fixed;inset:0;z-index:20;background:rgba(6,20,21,.55);display:flex;align-items:flex-end;justify-content:center}
+#galeria .hoja{background:var(--cream);color:var(--ink);width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;
+  padding:18px max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#galeria header{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-18px;background:var(--cream);padding:4px 0 8px;margin-top:-4px}
+#galeria h2{margin:0;font-size:22px}
+#galeria h3{margin:14px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#3d6466}
+#galeria .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#galeria .rejilla.cuad{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+#galeria figure{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(18,60,62,.15);border:2px solid transparent}
+#galeria figure.activo{border-color:var(--blush)}
+#galeria figure img{display:block;width:100%;height:auto}
+#galeria figcaption{padding:6px 8px;font-size:13px;font-weight:700;line-height:1.2}
+#galeria figure button{all:unset;cursor:pointer;display:block}
+#galeria .nota{margin:12px 0 0;font-size:14px;color:#3d6466}
+#cerrar{background:var(--ink);color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:800}
+#sim{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 52px);left:0;right:0;z-index:6;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:0 8px}
+#sim button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:0}
+#sim button[aria-pressed=true]{background:var(--blush)}
+#sim span{align-self:center;background:rgba(0,0,0,.6);border-radius:8px;padding:4px 8px;font-size:12px}
+@media (prefers-reduced-motion:reduce){#mira,.giro{animation:none}#encontrado{transition:none}}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./lib/three/three.module.min.js",
+    "three/addons/": "./lib/three/addons/",
+    "mindar-image-three": "./lib/mindar/mindar-image-three.prod.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="ar"></div>
+
+<div id="inicio">
+  <h1 class="marca"><span class="yeti">Yeti</span><span class="lato">Lato</span></h1>
+  <p class="lema">Raise Your Cone</p>
+  <div id="caras" aria-hidden="true"></div>
+  <p class="instruccion">Point your camera at a picture</p>
+  <p class="sub">A storyboard frame or one of the characters. It comes to life.</p>
+  <button id="empezar" disabled><span class="giro" aria-hidden="true"></span><span id="empezarTxt">Loading…</span></button>
+  <div class="carga" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i id="barra"></i></div>
+  <p class="sub">Tap “Allow” when the page asks for the camera.</p>
+  <button class="enlace" id="verGaleria" type="button">See the pictures</button>
+  <p id="aviso" role="status" hidden></p>
+</div>
+
+<div id="mira" hidden></div>
+
+<div id="arriba" hidden>
+  <span class="logo"><span style="color:#8fe0da">Yeti</span><span style="color:#ffb3c0">Lato</span></span>
+  <button class="redondo" id="abrirGaleria" type="button">▦ Pictures</button>
+</div>
+
+<div id="sim" hidden></div>
+
+<div id="encontrado" role="status" aria-live="polite"><img id="encImg" alt=""><div><small id="encTipo">Found</small><b id="encNombre"></b><span class="lema2" id="encLema"></span></div></div>
+
+<div id="capa" hidden>
+  <div class="botones">
+    <button class="redondo" id="pausa" type="button" hidden>❚❚ Pause</button>
+    <button class="redondo" id="postura" type="button" hidden></button>
+  </div>
+  <div id="estado" role="status">Point your camera at a picture</div>
+</div>
+
+<div id="galeria" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="galTitulo">
+    <header><h2 id="galTitulo">Pictures to scan</h2><button id="cerrar" type="button">Close</button></header>
+    <h3>Storyboard</h3><div class="rejilla cuad" id="galCuadros"></div>
+    <h3>Characters</h3><div class="rejilla cuad" id="galPersonajes"></div>
+    <p class="nota" id="galNota">Print them, or show them on another screen, and point the camera at one.</p>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MindARThree } from 'mindar-image-three';
+
+// MindAR 1.2.5 + three 0.160.0, copiados en ./lib (sin CDN).
+// En el espacio de cada marcador: ancho del cuadro = 1, centro en (0,0), z sale del papel.
+
+const $ = id => document.getElementById(id);
+const btn = $('empezar'), btnTxt = $('empezarTxt'), aviso = $('aviso'), estado = $('estado'), bPostura = $('postura'), bPausa = $('pausa');
+const ponerBoton = (texto, cargando) => { btnTxt.textContent = texto; btn.querySelector('.giro').hidden = !cargando; };
+const decir = t => { aviso.textContent = t; aviso.hidden = !t; };
+const params = new URLSearchParams(location.search);
+const sinCache = url => url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now();
+
+let cfg, marcas;
+try {
+  [cfg, marcas] = await Promise.all([
+    fetch(sinCache('cuadros.json')).then(r => r.json()),
+    fetch(sinCache('marcadores/marcadores.json')).then(r => r.json()),
+  ]);
+} catch (e) {
+  decir('Could not load the storyboard files (cuadros.json / marcadores.json).');
+  throw e;
+}
+const cuadros = cfg.cuadros;
+const version = encodeURIComponent(marcas.generado || '');
+const lista = marcas.marcadores || [];
+const imagenDe = i => `${(lista[i] || {}).imagen}?v=${version}`;
+const nombreDe = c => c.titulo || (c.tipo === 'personaje' ? 'Character' : 'Frame ' + c.n);
+
+// caras de la portada y galeria
+cuadros.forEach((c, i) => { if (c.tipo === 'personaje') { const im = new Image(); im.src = imagenDe(i); im.alt = ''; $('caras').append(im); } });
+function pintarGaleria() {
+  $('galCuadros').innerHTML = ''; $('galPersonajes').innerHTML = '';
+  cuadros.forEach((c, i) => {
+    const f = document.createElement('figure');
+    if (simN === i + 1) f.className = 'activo';
+    const contenido = `<img src="${imagenDe(i)}" alt="" loading="lazy"><figcaption>${nombreDe(c)}</figcaption>`;
+    if (simN) { const b = document.createElement('button'); b.innerHTML = contenido; b.title = 'Test with this picture'; b.onclick = () => { simCargar(i + 1); cerrarGaleria(); }; f.append(b); }
+    else f.innerHTML = contenido;
+    $(c.tipo === 'personaje' ? 'galPersonajes' : 'galCuadros').append(f);
+  });
+  $('galNota').textContent = simN ? 'Test mode: tap a picture to put it in front of the camera.'
+    : 'Print them, or show them on another screen, and point the camera at one.';
+}
+const abrirGaleria = () => { pintarGaleria(); $('galeria').hidden = false; $('cerrar').focus(); };
+const cerrarGaleria = () => { $('galeria').hidden = true; };
+$('verGaleria').onclick = abrirGaleria; $('abrirGaleria').onclick = abrirGaleria; $('cerrar').onclick = cerrarGaleria;
+$('galeria').addEventListener('click', e => { if (e.target.id === 'galeria') cerrarGaleria(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrarGaleria(); });
+
+// los marcadores (unos 7 MB) se bajan antes con barra de progreso
+async function descargar(url, alAvanzar) {
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+  const total = +r.headers.get('Content-Length') || 0;
+  if (!r.body || !total) { alAvanzar(1); return URL.createObjectURL(await r.blob()); }
+  const lector = r.body.getReader(), trozos = []; let llevo = 0;
+  for (;;) { const { done, value } = await lector.read(); if (done) break; trozos.push(value); llevo += value.length; alAvanzar(llevo / total); }
+  return URL.createObjectURL(new Blob(trozos));
+}
+let targetsUrl;
+try {
+  targetsUrl = await descargar(`marcadores/targets.mind?v=${version}`, f => {
+    $('barra').style.width = Math.round(f * 100) + '%'; ponerBoton(`Loading… ${Math.round(f * 100)}%`, true);
+  });
+} catch (e) {
+  ponerBoton('Could not load', false); decir('Could not load the pictures (targets.mind). Reload the page.'); throw e;
+}
+$('barra').parentNode.hidden = true;
+
+const ua = navigator.userAgent || '';
+if (/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(ua))
+  decir('You are inside another app. Open this page in Chrome or Safari so the camera works.');
+else if (!window.isSecureContext)
+  decir('The camera only works on https pages (or on localhost).');
+
+// ---------- modo de prueba sin camara: index.html?simular=5 ----------
+let simN = parseInt(params.get('simular') || '0', 10);
+let simCargar = () => {};
+if (simN) prepararSimulacion();
+function prepararSimulacion() {
+  const lienzo = document.createElement('canvas');
+  const vertical = innerHeight > innerWidth;              // como la camara de un movil en vertical
+  const W = lienzo.width = vertical ? 720 : 1280, H = lienzo.height = vertical ? 1280 : 720;
+  const ctx = lienzo.getContext('2d');
+  const img = new Image();
+  const cargar = simCargar = n => { simN = n; if (n) img.src = imagenDe(n - 1); pintarBotones(); };
+  let t = 0;
+  setInterval(() => {
+    t += 0.05;
+    ctx.fillStyle = '#6b6f73'; ctx.fillRect(0, 0, W, H);
+    if (simN > 0 && img.complete && img.naturalWidth) {
+      const r = img.naturalHeight / img.naturalWidth, w = Math.min(W * 0.8, H * 0.8 / r), h = w * r;
+      ctx.save(); ctx.translate(W / 2 + Math.sin(t) * 20, H / 2); ctx.rotate(Math.sin(t * 0.7) * 0.06);
+      ctx.fillStyle = '#fff'; ctx.fillRect(-w / 2 - 30, -h / 2 - 30, w + 60, h + 60);
+      ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore();
+    }
+  }, 66);
+  const caja = $('sim'); caja.hidden = false;
+  function pintarBotones() {
+    caja.innerHTML = '<span>Test mode</span>';
+    for (let n = 0; n <= cuadros.length; n++) {
+      const b = document.createElement('button');
+      const c = cuadros[n - 1];
+      b.textContent = n ? (c.tipo === 'personaje' ? nombreDe(c)[0] : c.n) : '×'; b.title = n ? 'Simulate: ' + nombreDe(c) : 'Nothing';
+      b.setAttribute('aria-pressed', n === simN); b.onclick = () => cargar(n); caja.append(b);
+    }
+  }
+  cargar(simN);
+  if (!navigator.mediaDevices) return;
+  navigator.mediaDevices.getUserMedia = async () => lienzo.captureStream(15);
+}
+
+// ---------- escena ----------
+const a = cfg.ajustes || {};
+const mindar = new MindARThree({
+  container: $('ar'),
+  imageTargetSrc: targetsUrl,
+  maxTrack: 1,
+  uiLoading: 'no', uiScanning: 'no', uiError: 'no',
+  filterMinCF: a.filterMinCF ?? null, filterBeta: a.filterBeta ?? null,
+  missTolerance: a.missTolerance ?? null, warmupTolerance: a.warmupTolerance ?? null,
+});
+const { renderer, scene, camera } = mindar;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c8d0, 2.4));
+const sol = new THREE.DirectionalLight(0xffffff, 1.6); sol.position.set(0.4, 0.6, 1); scene.add(sol);
+
+const reloj = new THREE.Clock();
+const mezcladores = [];
+const animaciones = [];           // funciones (dt) que corren en cada fotograma
+const videos = [];
+const contenidos = [];            // lo que se ve encima de cada cuadro: clip y, si lo hay, modelo 3D
+const anclas = [];
+const visibles = new Set();       // cuadros cuyo contenido se esta mostrando
+let conModelo = null;             // el modelo 3D que se esta viendo
+
+cuadros.forEach((c, i) => {
+  const m = (marcas.marcadores || [])[i] || { ancho: 16, alto: 9 };
+  const proporcion = m.alto / m.ancho;
+  const grupo = new THREE.Group();
+
+  // clip encima del cuadro
+  const video = document.createElement('video');
+  video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
+  video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
+  video.src = `${c.clip}?v=${version}`;
+  videos.push(video);
+  const textura = new THREE.VideoTexture(video);
+  textura.colorSpace = THREE.SRGBColorSpace;
+  const plano = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, proporcion),
+    new THREE.MeshBasicMaterial({ map: textura, toneMapped: false })
+  );
+  grupo.add(plano);
+
+  // personaje 3D (cuadro 5)
+  let modelo = null;
+  if (c.modelo) {
+    const mo = c.modelo;
+    plano.visible = mo.mostrar_clip !== false;
+    const pivote = new THREE.Group();
+    pivote.position.set(mo.x || 0, mo.y || 0, 0.002);
+    grupo.add(pivote);
+    modelo = { pivote, postura: params.get('postura') || mo.postura || 'mesa', aparece: 1 };
+    colocar(modelo);
+    new GLTFLoader().load(mo.archivo, gltf => {
+      const obj = gltf.scene;
+      // medir con el esqueleto aplicado: sin esto la caja de una malla con huesos sale mal
+      obj.updateMatrixWorld(true);
+      obj.traverse(o => { if (o.isSkinnedMesh) { o.skeleton.update(); o.computeBoundingBox(); } });
+      const caja = new THREE.Box3().setFromObject(obj);
+      const alto = caja.max.y - caja.min.y || 1;
+      obj.scale.setScalar((mo.alto || 0.45) / alto);
+      obj.position.y = -caja.min.y * obj.scale.y;
+      pivote.add(obj);
+      const mez = new THREE.AnimationMixer(obj);
+      const clip = gltf.animations.find(x => x.name === mo.animacion) || gltf.animations[0];
+      if (clip) mez.clipAction(clip).play();
+      mezcladores.push(mez);
+      document.body.dataset.modelo = 'cargado';
+    }, undefined, err => { console.error('No se pudo cargar el modelo', mo.archivo, err); });
+    // entra creciendo desde el papel
+    animaciones.push(dt => {
+      if (modelo.aparece < 1) {
+        modelo.aparece = Math.min(1, modelo.aparece + dt / 0.6);
+        const t = modelo.aparece - 1, s = 1 + 2.7 * t * t * t + 1.7 * t * t;   // rebote suave
+        pivote.scale.setScalar(Math.max(0.001, s));
+      }
+    });
+  }
+  contenidos.push({ grupo, video, modelo });
+
+  // El ancla es donde MindAR cree que esta el cuadro i. Que contenido se pone encima lo decide
+  // la comprobacion de mas abajo, porque MindAR confunde cuadros que comparten fondo.
+  const ancla = mindar.addAnchor(i);
+  ancla.proporcion = proporcion;
+  ancla.mostrando = -1;           // indice del contenido puesto en esta ancla
+  ancla.revisar = [];             // momentos (ms) en que toca comprobar
+  ancla.onTargetFound = () => {
+    ancla.presente = true;
+    const t = performance.now();
+    if (verificar) ancla.revisar = [t, t + 350, t + 1000, t + 2200];
+    else mostrar(ancla, i);
+  };
+  ancla.onTargetLost = () => { ancla.presente = false; ancla.revisar = []; ocultar(ancla); };
+  anclas.push(ancla);
+});
+
+function mostrar(ancla, k) {
+  if (ancla.mostrando === k) return;
+  ocultar(ancla);
+  const c = contenidos[k];
+  ancla.group.add(c.grupo);
+  ancla.mostrando = k; visibles.add(k);
+  c.video.currentTime = 0;
+  c.video.play().catch(() => {});
+  if (c.modelo) { c.modelo.aparece = 0; conModelo = c.modelo; }
+  pintarEstado();
+}
+function ocultar(ancla) {
+  const k = ancla.mostrando;
+  if (k < 0) return;
+  const c = contenidos[k];
+  ancla.group.remove(c.grupo);
+  c.video.pause();
+  if (c.modelo && conModelo === c.modelo) conModelo = null;
+  ancla.mostrando = -1; visibles.delete(k);
+  pintarEstado();
+}
+
+// ---------- comprobacion: que cuadro es de verdad ----------
+// MindAR se queda con el primer marcador que encaja. Dos cuadros con el mismo fondo (el 6 y el 7,
+// o el 5 y el 8, que comparten las montanas) le bastan para equivocarse. Por eso, al reconocer un
+// cuadro, se endereza lo que ve la camara y se compara en pequeno con las ocho imagenes.
+const verificar = a.verificar !== false && params.get('verificar') !== '0';
+const TW = 48, TH = 27;
+const miniaturas = [];
+const vetados = new Map();        // indice -> hasta cuando no se busca ese marcador
+const rechazos = new Map();       // indice -> cuando se rechazo por ultima vez
+const registro = [];              // ultimas decisiones, para pruebas
+const lienzoM = document.createElement('canvas'); lienzoM.width = TW; lienzoM.height = TH;
+const ctxM = lienzoM.getContext('2d', { willReadFrequently: true });
+const lienzoV = document.createElement('canvas');
+const ctxV = lienzoV.getContext('2d', { willReadFrequently: true });
+
+const miniaturasListas = verificar ? Promise.all((marcas.marcadores || []).map(m => new Promise(ok => {
+  const img = new Image();
+  img.onload = () => {
+    ctxM.drawImage(img, 0, 0, TW, TH);
+    const d = ctxM.getImageData(0, 0, TW, TH).data, t = new Float32Array(TW * TH * 3);
+    for (let p = 0; p < TW * TH; p++) { t[p * 3] = d[p * 4]; t[p * 3 + 1] = d[p * 4 + 1]; t[p * 3 + 2] = d[p * 4 + 2]; }
+    ok(t);
+  };
+  img.onerror = () => ok(null);
+  img.src = `${m.imagen}?v=${version}`;
+}))).then(l => { l.forEach(t => miniaturas.push(t)); }) : Promise.resolve();
+
+// parecido entre dos imagenes pequenas (correlacion, de -1 a 1); 'pix' limita a unos pixeles
+function parecido(x, y, pix) {
+  let n = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+  const suma = p => { for (let c = 0; c < 3; c++) { const u = x[p * 3 + c], v = y[p * 3 + c]; n++; sx += u; sy += v; sxx += u * u; syy += v * v; sxy += u * v; } };
+  if (pix) for (const p of pix) suma(p); else for (let p = 0; p < TW * TH; p++) suma(p);
+  const den = Math.sqrt((sxx - sx * sx / n) * (syy - sy * sy / n));
+  return den > 0 ? (sxy - sx * sy / n) / den : 0;
+}
+// los pixeles en que mas se diferencian dos cuadros (para distinguir los casi iguales)
+const mascaras = new Map();
+function distintos(i, j) {
+  const clave = i < j ? i + '-' + j : j + '-' + i;
+  if (!mascaras.has(clave)) {
+    const A = miniaturas[i], B = miniaturas[j], dif = [];
+    for (let p = 0; p < TW * TH; p++) dif.push([Math.abs(A[p * 3] - B[p * 3]) + Math.abs(A[p * 3 + 1] - B[p * 3 + 1]) + Math.abs(A[p * 3 + 2] - B[p * 3 + 2]), p]);
+    dif.sort((u, v) => v[0] - u[0]);
+    mascaras.set(clave, dif.slice(0, Math.round(TW * TH * 0.15)).map(d => d[1]));
+  }
+  return mascaras.get(clave);
+}
+// lo que ve la camara dentro del cuadro, enderezado a TW x TH
+function muestra(ancla) {
+  const v = mindar.video; if (!v || !v.videoWidth) return null;
+  const esc = Math.min(1, 480 / Math.max(v.videoWidth, v.videoHeight));
+  const lw = lienzoV.width = Math.round(v.videoWidth * esc), lh = lienzoV.height = Math.round(v.videoHeight * esc);
+  ctxV.drawImage(v, 0, 0, lw, lh);
+  const d = ctxV.getImageData(0, 0, lw, lh).data;
+  const caja = $('ar'), cw = caja.clientWidth, ch = caja.clientHeight;
+  const L = parseFloat(v.style.left) || 0, T = parseFloat(v.style.top) || 0;
+  const W = parseFloat(v.style.width) || cw, H = parseFloat(v.style.height) || ch;
+  const s = new Float32Array(TW * TH * 3), p = new THREE.Vector3();
+  let fuera = 0;
+  for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
+    p.set((x + 0.5) / TW - 0.5, (0.5 - (y + 0.5) / TH) * ancla.proporcion, 0)
+      .applyMatrix4(ancla.group.matrix).applyMatrix4(camera.projectionMatrix);
+    const u = Math.round(((p.x + 1) / 2 * cw - L) / W * lw), w = Math.round(((1 - p.y) / 2 * ch - T) / H * lh);
+    const q = (y * TW + x) * 3;
+    if (u < 0 || w < 0 || u >= lw || w >= lh) { fuera++; s[q] = s[q + 1] = s[q + 2] = 128; continue; }
+    const o = (w * lw + u) * 4;
+    s[q] = d[o]; s[q + 1] = d[o + 1]; s[q + 2] = d[o + 2];
+  }
+  return fuera > TW * TH * 0.25 ? null : s;       // si el cuadro se sale de la pantalla no se puede comparar
+}
+function comprobar(ancla) {
+  const i = ancla.targetIndex;
+  const S = miniaturas.length ? muestra(ancla) : null;
+  if (!S || !miniaturas[i]) { if (ancla.mostrando < 0) mostrar(ancla, i); return; }
+  const prop = m => (m ? m.alto / m.ancho : 0), pi = prop(lista[i]);
+  const p = miniaturas.map((t, j) => t && Math.abs(prop(lista[j]) - pi) < 0.02 ? parecido(S, t) : -1);
+  let k = p.indexOf(Math.max(...p));
+  // entre los que se parecen casi igual, decide mirando solo donde se diferencian
+  p.forEach((v, j) => {
+    if (j === k || v < p[k] - 0.2) return;
+    const pix = distintos(k, j);
+    if (parecido(S, miniaturas[j], pix) > parecido(S, miniaturas[k], pix) + 0.05) k = j;
+  });
+  const nota = { marcador: i + 1, decidido: k + 1, parecidos: p.map(v => +v.toFixed(2)) };
+  if (p[k] >= 0.55) {
+    // es el suyo, o es otro cuadro con el mismo fondo y por tanto en la misma posicion
+    mostrar(ancla, k);
+  } else if (!(performance.now() - (rechazos.get(i) || -1e9) < 12000)) {
+    // lo que se ve no se parece a ningun cuadro en esa posicion: MindAR se equivoco de marcador. Se suelta y se busca
+    // entre los demas durante unos segundos. Si vuelve a salir el mismo, se acepta.
+    nota.rechazado = true;
+    rechazos.set(i, performance.now()); vetados.set(i, performance.now() + 3000);
+    const st = mindar.controller.trackingStates[i];
+    st.isTracking = false; st.showing = false; st.trackCount = 0;
+    mindar.controller.onUpdate({ type: 'updateMatrix', targetIndex: i, worldMatrix: null });
+  } else {
+    mostrar(ancla, i);
+  }
+  registro.push(nota); if (registro.length > 30) registro.shift();
+}
+animaciones.push(() => {
+  if (!verificar) return;
+  const t = performance.now();
+  for (const ancla of anclas) {
+    if (!ancla.presente || !ancla.revisar.length || ancla.revisar[0] > t) continue;
+    ancla.revisar.shift();
+    comprobar(ancla);
+  }
+});
+
+function colocar(modelo) {
+  // 'mesa': papel tumbado, el yeti se pone de pie sobre el. 'pared': papel vertical, el yeti queda pegado al cuadro.
+  modelo.pivote.rotation.set(modelo.postura === 'mesa' ? Math.PI / 2 : 0, 0, 0);
+  modelo.pivote.position.z = modelo.postura === 'mesa' ? 0.002 : 0.08;
+}
+let ultimoAviso = -1, temporizador = 0;
+function avisar(i) {
+  if (i === ultimoAviso) return;
+  ultimoAviso = i;
+  const c = cuadros[i];
+  $('encImg').src = imagenDe(i);
+  $('encTipo').textContent = c.tipo === 'personaje' ? 'Character found' : 'Frame found';
+  $('encNombre').textContent = nombreDe(c);
+  $('encLema').textContent = c.lema || '';
+  const e = $('encontrado'); e.classList.add('si');
+  clearTimeout(temporizador); temporizador = setTimeout(() => e.classList.remove('si'), 2600);
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+function pintarPausa() {
+  const i = [...visibles][0];
+  bPausa.hidden = i === undefined;
+  if (i !== undefined) bPausa.textContent = videos[i].paused ? '▶ Play' : '❚❚ Pause';
+}
+function pintarEstado() {
+  const i = [...visibles][0];
+  if (i === undefined) {
+    estado.textContent = 'Point your camera at a picture'; estado.classList.remove('visto');
+    delete document.body.dataset.cuadro;
+    $('mira').hidden = !document.body.dataset.ar;
+    ultimoAviso = -1;
+  } else {
+    const c = cuadros[i];
+    estado.textContent = nombreDe(c); estado.classList.add('visto');
+    document.body.dataset.cuadro = c.n;
+    $('mira').hidden = true;
+    avisar(i);
+  }
+  pintarPausa();
+  bPostura.hidden = !conModelo;
+  if (conModelo) bPostura.textContent = conModelo.postura === 'mesa' ? 'Paper is on a wall?' : 'Paper is on a table?';
+}
+bPostura.onclick = () => {
+  if (!conModelo) return;
+  conModelo.postura = conModelo.postura === 'mesa' ? 'pared' : 'mesa';
+  colocar(conModelo); conModelo.aparece = 0; pintarEstado();
+};
+bPausa.onclick = () => {
+  const i = [...visibles][0]; if (i === undefined) return;
+  const v = videos[i]; v.paused ? v.play().catch(() => {}) : v.pause(); pintarPausa();
+};
+videos.forEach(v => { v.addEventListener('play', pintarPausa); v.addEventListener('pause', pintarPausa); });
+// si el navegador bloqueo la reproduccion automatica, un toque la arranca
+$('ar').addEventListener('click', () => visibles.forEach(i => videos[i].play().catch(() => {})));
+
+// ---------- arranque ----------
+btn.disabled = false; ponerBoton('Start', false);
+btn.onclick = async () => {
+  btn.disabled = true; ponerBoton('Opening the camera…', true); decir('');
+  // dentro del toque: desbloquea los videos en iPhone
+  videos.forEach(v => { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); });
+  try {
+    await Promise.all([mindar.start(), miniaturasListas]);
+  } catch (e) {
+    console.error('No arranco la AR', e);
+    decir(navigator.mediaDevices
+      ? 'The camera did not open. Allow the camera for this page and try again.'
+      : 'This browser cannot use the camera here. Open the https link in Chrome or Safari.');
+    btn.disabled = false; ponerBoton('Try again', false);
+    return;
+  }
+  // la imagen de la camara no lleva sonido; asi arranca siempre (tambien en el modo de prueba)
+  if (mindar.video) { mindar.video.muted = true; mindar.video.play().catch(() => {}); }
+  // los marcadores recien rechazados no entran en la busqueda
+  const ctl = mindar.controller;
+  if (verificar && ctl && ctl._detectAndMatch) {
+    const buscar = ctl._detectAndMatch.bind(ctl);
+    ctl._detectAndMatch = (entrada, indices) => {
+      const t = performance.now(), libres = indices.filter(i => !(vetados.get(i) > t));
+      return libres.length ? buscar(entrada, libres) : Promise.resolve({ targetIndex: -1, modelViewTransform: null });
+    };
+  }
+  $('inicio').hidden = true; $('capa').hidden = false; $('arriba').hidden = false;
+  document.body.dataset.ar = 'en-marcha'; pintarEstado();
+  renderer.setAnimationLoop(() => {
+    const dt = reloj.getDelta();
+    mezcladores.forEach(m => m.update(dt));
+    animaciones.forEach(f => f(dt));
+    renderer.render(scene, camera);
+  });
+};
+window.__yetilato = { videos, visibles, mindar, registro, simCargar: n => simCargar(n) };   // para pruebas
+if (params.get('auto') === '1' && simN) btn.click();
+</script>
+</body>
+</html>

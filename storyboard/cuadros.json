@@ -1,0 +1,104 @@
+{
+  "_ayuda": "Un bloque por marcador, en el mismo orden que targets.mind: primero los 8 cuadros (orden de los marcadores impresos), luego los 5 personajes. 'clip' es el video que se ve encima. 'titulo' es el nombre que sale en pantalla al reconocerlo. 'tipo': cuadro o personaje. 'modelo' (opcional) pone un personaje 3D. Los marcadores se regeneran con regenerar_marcadores.bat.",
+  "ajustes": {
+    "verificar": true,
+    "missTolerance": 10,
+    "warmupTolerance": 5,
+    "filterMinCF": 0.001,
+    "filterBeta": 1000
+  },
+  "cuadros": [
+    {
+      "n": 1,
+      "titulo": "The curious girl",
+      "clip": "clips/cuadro_1.mp4",
+      "tipo": "cuadro"
+    },
+    {
+      "n": 2,
+      "titulo": "Flavour trails",
+      "clip": "clips/cuadro_2.mp4",
+      "tipo": "cuadro"
+    },
+    {
+      "n": 3,
+      "titulo": "The cone glows",
+      "clip": "clips/cuadro_3.mp4",
+      "tipo": "cuadro"
+    },
+    {
+      "n": 4,
+      "titulo": "Rivers of flavour",
+      "clip": "clips/cuadro_4.mp4",
+      "tipo": "cuadro"
+    },
+    {
+      "n": 5,
+      "titulo": "The yetis play",
+      "clip": "clips/cuadro_5.mp4",
+      "modelo": {
+        "archivo": "modelos/Yeti_Menta_Saludar.glb",
+        "animacion": "Saludar",
+        "alto": 0.32,
+        "x": 0,
+        "y": -0.14,
+        "postura": "mesa",
+        "mostrar_clip": true
+      },
+      "tipo": "cuadro"
+    },
+    {
+      "n": 6,
+      "titulo": "Happy tower",
+      "clip": "clips/cuadro_6.mp4",
+      "tipo": "cuadro"
+    },
+    {
+      "n": 7,
+      "titulo": "Alarm!",
+      "clip": "clips/cuadro_7.mp4",
+      "tipo": "cuadro"
+    },
+    {
+      "n": 8,
+      "titulo": "The tub",
+      "clip": "clips/cuadro_8.mp4",
+      "tipo": "cuadro"
+    },
+    {
+      "n": 9,
+      "tipo": "personaje",
+      "titulo": "Chocolate",
+      "lema": "Calm and strong. Rolls like a bowling ball.",
+      "clip": "clips/personaje_chocolate.mp4"
+    },
+    {
+      "n": 10,
+      "tipo": "personaje",
+      "titulo": "Mint",
+      "lema": "The funny one.",
+      "clip": "clips/personaje_menta.mp4"
+    },
+    {
+      "n": 11,
+      "tipo": "personaje",
+      "titulo": "Lemon",
+      "lema": "Pure energy. Never stops bouncing.",
+      "clip": "clips/personaje_limon.mp4"
+    },
+    {
+      "n": 12,
+      "tipo": "personaje",
+      "titulo": "Strawberry",
+      "lema": "The acrobat.",
+      "clip": "clips/personaje_fresa.mp4"
+    },
+    {
+      "n": 13,
+      "tipo": "personaje",
+      "titulo": "The girl",
+      "lema": "She raises her cone like a wish.",
+      "clip": "clips/personaje_nina.mp4"
+    }
+  ]
+}

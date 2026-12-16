@@ -1,0 +1,110 @@
+{
+  "generado": "2026-12-17 00:25:58",
+  "compilador": "mind-ar 1.2.5",
+  "marcadores": [
+    {
+      "n": 1,
+      "imagen": "marcadores/cuadro_1.jpg",
+      "ancho": 1024,
+      "alto": 576,
+      "tipo": "final",
+      "origen": "01_curiosa_composicion_final.png"
+    },
+    {
+      "n": 2,
+      "imagen": "marcadores/cuadro_2.jpg",
+      "ancho": 1024,
+      "alto": 576,
+      "tipo": "final",
+      "origen": "02_estelas_composicion_final.png"
+    },
+    {
+      "n": 3,
+      "imagen": "marcadores/cuadro_3.jpg",
+      "ancho": 1024,
+      "alto": 576,
+      "tipo": "final",
+      "origen": "03_cono_brilla_composicion_final.png"
+    },
+    {
+      "n": 4,
+      "imagen": "marcadores/cuadro_4.jpg",
+      "ancho": 1024,
+      "alto": 576,
+      "tipo": "final",
+      "origen": "04_rios_composicion_final.png"
+    },
+    {
+      "n": 5,
+      "imagen": "marcadores/cuadro_5.jpg",
+      "ancho": 1024,
+      "alto": 576,
+      "tipo": "final",
+      "origen": "05_yetis_juegan_composicion_final.png"
+    },
+    {
+      "n": 6,
+      "imagen": "marcadores/cuadro_6.jpg",
+      "ancho": 1024,
+      "alto": 576,
+      "tipo": "final",
+      "origen": "06_torre_feliz_composicion_final.png"
+    },
+    {
+      "n": 7,
+      "imagen": "marcadores/cuadro_7.jpg",
+      "ancho": 1024,
+      "alto": 576,
+      "tipo": "final",
+      "origen": "07_alarma_composicion_final.png"
+    },
+    {
+      "n": 8,
+      "imagen": "marcadores/cuadro_8.jpg",
+      "ancho": 1024,
+      "alto": 576,
+      "tipo": "final",
+      "origen": "08_tarrina_composicion_final.png"
+    },
+    {
+      "n": 9,
+      "imagen": "marcadores/personaje_chocolate.jpg",
+      "ancho": 1024,
+      "alto": 1024,
+      "tipo": "personaje",
+      "origen": "ChocolateA_01_front_APROBADO.png"
+    },
+    {
+      "n": 10,
+      "imagen": "marcadores/personaje_menta.jpg",
+      "ancho": 1024,
+      "alto": 1024,
+      "tipo": "personaje",
+      "origen": "MentaA_01_front_APROBADO.png"
+    },
+    {
+      "n": 11,
+      "imagen": "marcadores/personaje_limon.jpg",
+      "ancho": 1024,
+      "alto": 1024,
+      "tipo": "personaje",
+      "origen": "LimonA_01_front_APROBADO.png"
+    },
+    {
+      "n": 12,
+      "imagen": "marcadores/personaje_fresa.jpg",
+      "ancho": 1024,
+      "alto": 1024,
+      "tipo": "personaje",
+      "origen": "FresaA_01_front_APROBADO.png"
+    },
+    {
+      "n": 13,
+      "imagen": "marcadores/personaje_nina.jpg",
+      "ancho": 1024,
+      "alto": 1024,
+      "tipo": "personaje",
+      "origen": "Nina_01_front_APROBADO.png"
+    }
+  ]
+}
