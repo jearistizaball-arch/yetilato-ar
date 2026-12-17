@@ -30,6 +30,9 @@ button{font:inherit;cursor:pointer}
 .giro{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:giro .8s linear infinite}
 @keyframes giro{to{transform:rotate(360deg)}}
 .sub{margin:0;color:#3d6466;font-size:15px;max-width:32ch}
+.principal{background:#e0697f;color:#fff;text-decoration:none;border-radius:999px;padding:16px 30px;font-weight:800;font-size:20px;min-height:58px;box-shadow:0 4px 0 #b04a5e;display:inline-flex;align-items:center;justify-content:center}
+.principal:active{transform:translateY(2px);box-shadow:0 2px 0 #b04a5e}
+.o{margin:-4px 0;color:#3d6466;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
 .enlace{background:none;border:0;color:var(--teal);font-weight:700;text-decoration:underline;padding:8px;min-height:44px}
 #aviso{margin:0;background:#fff;border:1px solid #b9dfdb;border-radius:12px;padding:10px 14px;font-size:15px;max-width:36ch}
 /* sobre la camara */
@@ -99,8 +102,10 @@ button{font:inherit;cursor:pointer}
   <h1 class="marca"><span class="yeti">Yeti</span><span class="lato">Lato</span></h1>
   <p class="lema">Raise Your Cone</p>
   <div id="caras" aria-hidden="true"></div>
-  <p class="instruccion">Point your camera at a picture</p>
-  <p class="sub">A storyboard frame or one of the characters. It comes to life.</p>
+  <p class="instruccion">Bring a yeti to your table</p>
+  <a class="principal" href="personajes.html">Put a character on your table</a>
+  <p class="o">or</p>
+  <p class="sub">Point your camera at a storyboard frame, on paper or on a screen. It comes to life.</p>
   <button id="empezar" disabled><span class="giro" aria-hidden="true"></span><span id="empezarTxt">Loading…</span></button>
   <div class="carga" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i id="barra"></i></div>
   <p class="sub">Tap “Allow” when the page asks for the camera.</p>
@@ -532,7 +537,7 @@ videos.forEach(v => { v.addEventListener('play', pintarPausa); v.addEventListene
 $('ar').addEventListener('click', () => visibles.forEach(i => videos[i].play().catch(() => {})));
 
 // ---------- arranque ----------
-btn.disabled = false; ponerBoton('Start', false);
+btn.disabled = false; ponerBoton('Scan a frame', false);
 btn.onclick = async () => {
   btn.disabled = true; ponerBoton('Opening the camera…', true); decir('');
   // dentro del toque: desbloquea los videos en iPhone

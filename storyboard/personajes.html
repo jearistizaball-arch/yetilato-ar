@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YetiLato · Characters on your table</title>
+<meta name="theme-color" content="#dff3f1">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>
+:root{--mint:#dff3f1;--ink:#123c3e;--teal:#2f8f8c;--rosa:#e0697f;--cream:#fffaf2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 80% at 50% 0%,#fff 0%,var(--mint) 55%,#bfe6e2 100%);display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.02em;text-decoration:none}
+.logo .y{color:var(--teal)}.logo .l{color:var(--rosa)}
+.volver{color:var(--teal);font-weight:700;text-decoration:underline;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+h1{margin:6px 16px 0;font-size:clamp(20px,5.6vw,26px);text-align:center}
+#nombre{margin:4px 16px 0;text-align:center;font-weight:800;font-size:22px}
+#lema{margin:0 16px;text-align:center;color:#3d6466;min-height:1.5em}
+model-viewer{flex:1;min-height:300px;width:100%;--poster-color:transparent;--progress-bar-color:transparent}
+#carga{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(220px,60vw);height:8px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px #b9dfdb}
+#carga i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.ar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--rosa);color:#fff;border:0;border-radius:999px;padding:16px 28px;
+  font-weight:800;font-size:19px;min-height:58px;white-space:nowrap;box-shadow:0 4px 0 #b04a5e}
+.ar:active{transform:translate(-50%,2px);box-shadow:0 2px 0 #b04a5e}
+#elegir{display:flex;justify-content:center;gap:10px;padding:10px 12px 6px;flex-wrap:wrap}
+#elegir button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:13px;font-weight:700;min-width:58px}
+#elegir img{width:clamp(52px,15vw,68px);aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(18,60,62,.18)}
+#elegir button[aria-pressed=true] img{border-color:var(--rosa);box-shadow:0 0 0 3px var(--rosa)}
+.pista{margin:4px 16px 14px;text-align:center;color:#3d6466;font-size:15px}
+#aviso{margin:0 16px 12px;background:#fff;border:1px solid #b9dfdb;border-radius:12px;padding:10px 14px;font-size:15px;text-align:center}
+/* en la camara (WebXR): mensaje arriba */
+model-viewer[ar-status="session-started"] .ar,model-viewer[ar-status="session-started"] #carga{display:none}
+.enAR{display:none;position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;text-align:center;width:max-content;max-width:90vw}
+model-viewer[ar-tracking="not-tracking"] .enAR{display:block}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="YetiLato home"><span class="y">Yeti</span><span class="l">Lato</span></a>
+  <a class="volver" href="index.html">Scan a frame</a>
+</header>
+<h1>Choose a character</h1>
+<div id="elegir" role="group" aria-label="Characters"></div>
+<p id="nombre" aria-live="polite"></p>
+<p id="lema"></p>
+<model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+  camera-controls touch-action="pan-y" autoplay shadow-intensity="1" shadow-softness="0.8" exposure="1.05"
+  camera-orbit="0deg 80deg auto" interaction-prompt="none" alt="A YetiLato character in 3D">
+  <button slot="ar-button" class="ar" type="button">Put it on the table</button>
+  <div id="carga" slot="progress-bar"><i id="barra"></i></div>
+  <div class="enAR">Point at the table and move the phone slowly</div>
+</model-viewer>
+<p class="pista" id="pista">Tap “Put it on the table”, point at a table and move the phone slowly. Then tap to place it. Pinch to make it bigger or smaller.</p>
+<p id="aviso" role="status" hidden></p>
+<script>
+const P = [
+  {k: 'Nina', nombre: 'The girl', lema: 'She raises her cone like a wish.', img: 'nina'},
+  {k: 'Chocolate', nombre: 'Chocolate', lema: 'Calm and strong. Rolls like a bowling ball.', img: 'chocolate'},
+  {k: 'Menta', nombre: 'Mint', lema: 'The funny one.', img: 'menta'},
+  {k: 'Limon', nombre: 'Lemon', lema: 'Pure energy. Never stops bouncing.', img: 'limon'},
+  {k: 'Fresa', nombre: 'Strawberry', lema: 'The acrobat.', img: 'fresa'},
+];
+const mv = document.getElementById('mv'), elegir = document.getElementById('elegir'), aviso = document.getElementById('aviso');
+function decir(t) { aviso.textContent = t; aviso.hidden = !t; }
+function poner(i) {
+  const p = P[i];
+  mv.setAttribute('ios-src', 'personajes3d/' + p.k + '.usdz');
+  mv.src = 'personajes3d/' + p.k + '.glb';
+  mv.alt = p.nombre + ' in 3D';
+  document.getElementById('nombre').textContent = p.nombre;
+  document.getElementById('lema').textContent = p.lema;
+  elegir.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+  history.replaceState(null, '', '#' + p.img);
+}
+P.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<img alt="" src="marcadores/personaje_' + p.img + '.jpg"><span>' + p.nombre + '</span>';
+  b.addEventListener('click', () => poner(i));
+  elegir.append(b);
+});
+const inicial = Math.max(0, P.findIndex(p => '#' + p.img === location.hash));
+poner(inicial);
+mv.addEventListener('progress', e => { const v = e.detail.totalProgress; document.getElementById('carga').style.visibility = v >= 1 ? 'hidden' : 'visible'; document.getElementById('barra').style.width = Math.round(v * 100) + '%'; });
+mv.addEventListener('load', () => {
+  mv.play({repetitions: Infinity});
+  window.__listo = mv.availableAnimations.join(',');
+  if (!mv.canActivateAR) {
+    decir('Open this page on a phone (Chrome on Android, Safari on iPhone) to put the character on your table. Here you can turn it with your finger or the mouse.');
+    document.getElementById('pista').hidden = true;
+  } else { decir(''); }
+});
+mv.addEventListener('error', () => decir('The character could not load. Check the connection and try again.'));
+mv.addEventListener('ar-status', e => {
+  if (e.detail.status === 'failed') decir('The camera view could not start on this phone. Try Chrome on Android or Safari on iPhone, outside WhatsApp or Instagram.');
+});
+</script>
+</body>
+</html>
