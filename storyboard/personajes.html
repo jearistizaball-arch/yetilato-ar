@@ -31,6 +31,9 @@ model-viewer{flex:1;min-height:300px;width:100%;--poster-color:transparent;--pro
 #elegir button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-size:13px;font-weight:700;min-width:58px}
 #elegir img{width:clamp(52px,15vw,68px);aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(18,60,62,.18)}
 #elegir button[aria-pressed=true] img{border-color:var(--rosa);box-shadow:0 0 0 3px var(--rosa)}
+#poses{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 12px 0}
+#poses button{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;min-height:44px}
+#poses button[aria-pressed=true]{background:var(--teal);color:#fff}
 .pista{margin:4px 16px 14px;text-align:center;color:#3d6466;font-size:15px}
 #aviso{margin:0 16px 12px;background:#fff;border:1px solid #b9dfdb;border-radius:12px;padding:10px 14px;font-size:15px;text-align:center}
 /* en la camara (WebXR): mensaje arriba */
@@ -44,10 +47,11 @@ model-viewer[ar-tracking="not-tracking"] .enAR{display:block}
   <a class="logo" href="index.html" aria-label="YetiLato home"><span class="y">Yeti</span><span class="l">Lato</span></a>
   <a class="volver" href="index.html">Scan a frame</a>
 </header>
-<h1>Choose a character</h1>
+<h1>Choose a character and a pose</h1>
 <div id="elegir" role="group" aria-label="Characters"></div>
 <p id="nombre" aria-live="polite"></p>
 <p id="lema"></p>
+<div id="poses" role="group" aria-label="Pose"></div>
 <model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
   camera-controls touch-action="pan-y" autoplay shadow-intensity="1" shadow-softness="0.8" exposure="1.05"
   camera-orbit="0deg 80deg auto" interaction-prompt="none" alt="A YetiLato character in 3D">
@@ -59,23 +63,38 @@ model-viewer[ar-tracking="not-tracking"] .enAR{display:block}
 <p id="aviso" role="status" hidden></p>
 <script>
 const P = [
-  {k: 'Nina', nombre: 'The girl', lema: 'She raises her cone like a wish.', img: 'nina'},
-  {k: 'Chocolate', nombre: 'Chocolate', lema: 'Calm and strong. Rolls like a bowling ball.', img: 'chocolate'},
-  {k: 'Menta', nombre: 'Mint', lema: 'The funny one.', img: 'menta'},
-  {k: 'Limon', nombre: 'Lemon', lema: 'Pure energy. Never stops bouncing.', img: 'limon'},
-  {k: 'Fresa', nombre: 'Strawberry', lema: 'The acrobat.', img: 'fresa'},
+  {k: 'Nina', nombre: 'The girl', lema: 'She raises her cone like a wish.', img: 'nina',
+   poses: [['saludo', 'Wave'], ['hurra', 'Hooray'], ['quieto', 'Stand']]},
+  {k: 'Chocolate', nombre: 'Chocolate', lema: 'Calm and strong. Rolls like a bowling ball.', img: 'chocolate',
+   poses: [['saludo', 'Wave'], ['rodar', 'Roll'], ['fuerte', 'Strong'], ['quieto', 'Stand']]},
+  {k: 'Menta', nombre: 'Mint', lema: 'The funny one.', img: 'menta',
+   poses: [['saludo', 'Wave & dance'], ['pato', 'Waddle'], ['quieto', 'Stand']]},
+  {k: 'Limon', nombre: 'Lemon', lema: 'Pure energy. Never stops bouncing.', img: 'limon',
+   poses: [['saludo', 'Wave'], ['rebotar', 'Bounce'], ['alegria', 'Cheer'], ['quieto', 'Stand']]},
+  {k: 'Fresa', nombre: 'Strawberry', lema: 'The acrobat.', img: 'fresa',
+   poses: [['saludo', 'Wave'], ['voltereta', 'Cartwheel'], ['equilibrio', 'Balance'], ['quieto', 'Stand']]},
 ];
-const mv = document.getElementById('mv'), elegir = document.getElementById('elegir'), aviso = document.getElementById('aviso');
+const poses = document.getElementById('poses'), mv = document.getElementById('mv'), elegir = document.getElementById('elegir'), aviso = document.getElementById('aviso');
 function decir(t) { aviso.textContent = t; aviso.hidden = !t; }
-function poner(i) {
-  const p = P[i];
-  mv.setAttribute('ios-src', 'personajes3d/' + p.k + '.usdz');
-  mv.src = 'personajes3d/' + p.k + '.glb';
+let actual = 0;
+function poner(i, pose) {
+  const p = P[i]; actual = i;
+  const j = Math.max(0, p.poses.findIndex(x => x[0] === pose));
+  const f = 'personajes3d/' + p.k + '_' + p.poses[j][0];
+  mv.setAttribute('ios-src', f + '.usdz');
+  mv.src = f + '.glb';
   mv.alt = p.nombre + ' in 3D';
   document.getElementById('nombre').textContent = p.nombre;
   document.getElementById('lema').textContent = p.lema;
-  elegir.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
-  history.replaceState(null, '', '#' + p.img);
+  elegir.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+  poses.innerHTML = '';
+  p.poses.forEach((x, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = x[1]; b.setAttribute('aria-pressed', k === j ? 'true' : 'false');
+    b.addEventListener('click', () => poner(i, x[0]));
+    poses.append(b);
+  });
+  history.replaceState(null, '', '#' + p.img + '-' + p.poses[j][0]);
 }
 P.forEach((p, i) => {
   const b = document.createElement('button');
@@ -84,8 +103,8 @@ P.forEach((p, i) => {
   b.addEventListener('click', () => poner(i));
   elegir.append(b);
 });
-const inicial = Math.max(0, P.findIndex(p => '#' + p.img === location.hash));
-poner(inicial);
+const [h0, h1] = location.hash.slice(1).split('-');
+poner(Math.max(0, P.findIndex(p => p.img === h0)), h1);
 mv.addEventListener('progress', e => { const v = e.detail.totalProgress; document.getElementById('carga').style.visibility = v >= 1 ? 'hidden' : 'visible'; document.getElementById('barra').style.width = Math.round(v * 100) + '%'; });
 mv.addEventListener('load', () => {
   mv.play({repetitions: Infinity});
